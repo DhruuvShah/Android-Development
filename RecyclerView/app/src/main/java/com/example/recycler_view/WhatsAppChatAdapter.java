@@ -11,13 +11,22 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 
+/**
+ * WhatsAppChatAdapter: Binds ChatItemData dataset to individual item views (raw_whatsapp_chat_cell_design.xml).
+ * Adapter Key Components:
+ *   - onCreateViewHolder: Inflates XML layout for item row and returns ViewHolder.
+ *   - onBindViewHolder: Binds data item fields (Name, Time, Msg, Image) to corresponding ViewHolder UI elements.
+ *   - getItemCount: Returns total item count in dataset.
+ */
 public class WhatsAppChatAdapter extends RecyclerView.Adapter<WhatsAppChatAdapter.ChatViewHolder> {
+
     private final ArrayList<ChatItemData> chatData;
 
     public WhatsAppChatAdapter(ArrayList<ChatItemData> data) {
         this.chatData = data;
     }
 
+    // 1. Inflates the item layout XML and creates the ViewHolder
     @NonNull
     @Override
     public ChatViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -26,6 +35,7 @@ public class WhatsAppChatAdapter extends RecyclerView.Adapter<WhatsAppChatAdapte
         return new ChatViewHolder(view);
     }
 
+    // 2. Binds data from chatData list to the UI widgets inside ViewHolder based on list position
     @Override
     public void onBindViewHolder(@NonNull ChatViewHolder holder, int position) {
         ChatItemData data = chatData.get(position);
@@ -35,7 +45,7 @@ public class WhatsAppChatAdapter extends RecyclerView.Adapter<WhatsAppChatAdapte
         holder.txtMsg.setText(data.getMsg());
         holder.imgProfile.setImageResource(data.getImg());
 
-        // Assuming status 2 = Read (Blue Double Tick). Otherwise, Sent (Gray Single Tick).
+        // Set status icon based on message status value
         if (data.getStatus() == 2) {
             holder.imgStatus.setImageResource(R.drawable.double_tick);
         } else {
@@ -43,11 +53,13 @@ public class WhatsAppChatAdapter extends RecyclerView.Adapter<WhatsAppChatAdapte
         }
     }
 
+    // 3. Returns dataset size
     @Override
     public int getItemCount() {
         return chatData != null ? chatData.size() : 0;
     }
 
+    // 4. ViewHolder class holds references to UI elements inside item layout XML
     public static class ChatViewHolder extends RecyclerView.ViewHolder {
         final TextView txtUsername;
         final TextView txtMsg;

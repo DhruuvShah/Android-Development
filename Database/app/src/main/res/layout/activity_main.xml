@@ -1,100 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<!--
+    Layout: activity_main.xml (Database App Main Menu)
+    Description: Navigation menu for Insert, View, and Update/Delete database operations.
+    UI Components:
+      - Button (id: btnGoInsert): Navigates to DatabaseActivity (Insert Record)
+      - Button (id: btnGoView): Navigates to ViewDataActivity (View Records)
+      - Button (id: btnGoUpdateDelete): Navigates to UpdateDeleteActivity (Edit Records)
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_light"
-    android:fillViewport="true"
-    tools:context=".MainActivity">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F8FAFC">
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <!-- Screen Header -->
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="16dp"
-        android:paddingVertical="12dp">
+        android:text="SQLite Database App"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#0F172A"
+        android:layout_marginBottom="8dp" />
 
-        <!-- Header Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp"
-            app:strokeWidth="0dp">
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Choose an operation to perform on SQLite DB"
+        android:textSize="14sp"
+        android:textColor="#64748B"
+        android:gravity="center"
+        android:layout_marginBottom="32dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
+    <!-- Button 1: Insert Record -->
+    <Button
+        android:id="@+id/btnGoInsert"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="1. Insert New Record"
+        android:textSize="16sp"
+        android:textAllCaps="false"
+        android:layout_marginBottom="16dp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/app_name"
-                    android:textColor="@color/white"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+    <!-- Button 2: View Records -->
+    <Button
+        android:id="@+id/btnGoView"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="2. View All Records"
+        android:textSize="16sp"
+        android:textAllCaps="false"
+        android:layout_marginBottom="16dp" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/db_manager_subtitle"
-                    android:textColor="#E0E7FF"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+    <!-- Button 3: Update / Delete Record -->
+    <Button
+        android:id="@+id/btnGoUpdateDelete"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="3. Update / Delete Record"
+        android:textSize="16sp"
+        android:textAllCaps="false" />
 
-        <!-- Section Label -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="@string/dashboard_actions"
-            android:textColor="@color/text_primary"
-            android:textSize="16sp"
-            android:textStyle="bold" />
-
-        <!-- Insert Record Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGoInsert"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginBottom="12dp"
-            android:text="@string/add_new_record_btn"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            app:cornerRadius="12dp"
-            app:backgroundTint="@color/primary" />
-
-        <!-- View Records Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGoView"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginBottom="12dp"
-            android:text="@string/view_all_records_btn"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            app:cornerRadius="12dp"
-            app:backgroundTint="@color/accent" />
-
-        <!-- Update & Delete Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnGoUpdateDelete"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginBottom="12dp"
-            android:text="@string/search_update_delete_btn"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            app:cornerRadius="12dp"
-            app:backgroundTint="@color/primary_dark" />
-
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>

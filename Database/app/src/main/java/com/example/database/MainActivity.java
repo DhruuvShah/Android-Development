@@ -7,13 +7,17 @@ import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * MainActivity: Dashboard / Menu activity for the SQLite Database application.
+ * UI - Logic Connection:
+ *   - Button (btnGoInsert): Navigates to DatabaseActivity for inserting records.
+ *   - Button (btnGoView): Navigates to ViewDataActivity for listing all records.
+ *   - Button (btnGoUpdateDelete): Navigates to UpdateDeleteActivity for editing/deleting records.
+ */
 public class MainActivity extends AppCompatActivity {
 
-    Button btnGoInsert, btnGoView, btnGoUpdateDelete;
+    private Button btnGoInsert, btnGoView, btnGoUpdateDelete;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -21,24 +25,12 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            float density = getResources().getDisplayMetrics().density;
-            int horizontalPadding = (int) (16 * density);
-            int verticalPadding = (int) (12 * density);
-            v.setPadding(
-                    systemBars.left + horizontalPadding,
-                    systemBars.top + verticalPadding,
-                    systemBars.right + horizontalPadding,
-                    systemBars.bottom + verticalPadding
-            );
-            return insets;
-        });
-
+        // 1. Link Java variables to layout button IDs
         btnGoInsert = findViewById(R.id.btnGoInsert);
         btnGoView = findViewById(R.id.btnGoView);
         btnGoUpdateDelete = findViewById(R.id.btnGoUpdateDelete);
 
+        // 2. Open Insert Record Activity
         btnGoInsert.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -46,6 +38,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // 3. Open View Data Activity
         btnGoView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -53,6 +46,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        // 4. Open Update / Delete Activity
         btnGoUpdateDelete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

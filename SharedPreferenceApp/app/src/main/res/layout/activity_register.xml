@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout: activity_register.xml (SharedPreferenceApp - Registration Screen)
+    Description: Registration layout saving input details directly to SharedPreferences.
+    UI Components:
+      - EditText (id: edtFirstname, edtLastname, edtEmail, edtPassword)
+      - Button (id: btnSubmit): Saves credentials in SharedPreferences and opens LoginActivity
+-->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000"
-    android:fillViewport="true">
+    android:background="#F8FAFC">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -12,95 +18,80 @@
         android:orientation="vertical"
         android:padding="24dp">
 
-        <Space
-            android:layout_width="match_parent"
-            android:layout_height="48dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Register Account"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#0F172A"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="4dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:letterSpacing="-0.02"
-            android:text="Create Account"
-            android:textColor="#FFFFFF"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+            android:text="Enter details to save to SharedPreferences"
+            android:textSize="14sp"
+            android:textColor="#64748B"
+            android:layout_marginBottom="24dp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="40dp"
-            android:text="Register your credentials securely"
-            android:textColor="#8E8E93"
-            android:textSize="16sp" />
-
+        <!-- First Name -->
         <EditText
             android:id="@+id/edtFirstname"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_input"
+            android:layout_height="50dp"
             android:hint="First Name"
             android:inputType="textPersonName"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#8E8E93"
-            android:textSize="16sp" />
+            android:padding="12dp"
+            android:background="#FFFFFF"
+            android:textColor="#0F172A"
+            android:layout_marginBottom="12dp" />
 
+        <!-- Last Name -->
         <EditText
             android:id="@+id/edtLastname"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_input"
+            android:layout_height="50dp"
             android:hint="Last Name"
             android:inputType="textPersonName"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#8E8E93"
-            android:textSize="16sp" />
+            android:padding="12dp"
+            android:background="#FFFFFF"
+            android:textColor="#0F172A"
+            android:layout_marginBottom="12dp" />
 
+        <!-- Email -->
         <EditText
             android:id="@+id/edtEmail"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/bg_input"
+            android:layout_height="50dp"
             android:hint="Email Address"
             android:inputType="textEmailAddress"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#8E8E93"
-            android:textSize="16sp" />
+            android:padding="12dp"
+            android:background="#FFFFFF"
+            android:textColor="#0F172A"
+            android:layout_marginBottom="12dp" />
 
+        <!-- Password -->
         <EditText
             android:id="@+id/edtPassword"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginBottom="32dp"
-            android:background="@drawable/bg_input"
+            android:layout_height="50dp"
             android:hint="Password"
             android:inputType="textPassword"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:textColor="#FFFFFF"
-            android:textColorHint="#8E8E93"
-            android:textSize="16sp" />
+            android:padding="12dp"
+            android:background="#FFFFFF"
+            android:textColor="#0F172A"
+            android:layout_marginBottom="24dp" />
 
-        <com.google.android.material.button.MaterialButton
+        <!-- Submit Button -->
+        <Button
             android:id="@+id/btnSubmit"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="54dp"
             android:text="Register &amp; Save"
-            android:textColor="#FFFFFF"
             android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="#6366F1"
-            app:cornerRadius="16dp"
-            app:elevation="0dp" />
+            android:textAllCaps="false" />
 
     </LinearLayout>
 </ScrollView>

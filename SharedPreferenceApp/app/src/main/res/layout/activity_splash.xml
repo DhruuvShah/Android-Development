@@ -1,46 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+    =================================================================
+    SPLASH SCREEN LAYOUT (activity_splash.xml)
+    =================================================================
+    Description: Simplified Splash Screen displayed when the application launches.
+    UI Components:
+      - LinearLayout (id: splashContent): Animated content container with app icon & title.
+    Functionality:
+      - Displayed by SplashActivity while checking SharedPreferences login status.
+    =================================================================
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splashContent"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F8FAFC">
 
-    <LinearLayout
-        android:id="@+id/splashContent"
+    <!-- Splash Logo Icon -->
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:src="@drawable/ic_app_logo"
+        android:layout_marginBottom="16dp"
+        android:contentDescription="Splash Logo" />
+
+    <!-- Splash Screen App Title -->
+    <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:text="SharedPreferences App"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#0F172A"
+        android:layout_marginBottom="8dp" />
 
-        <FrameLayout
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:layout_marginBottom="28dp"
-            android:background="@drawable/bg_input">
+    <!-- Splash Subtitle -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Loading session..."
+        android:textSize="14sp"
+        android:textColor="#64748B" />
 
-            <ImageView
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_app_logo" />
-        </FrameLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:letterSpacing="-0.02"
-            android:text="Secure Vault"
-            android:textColor="#FFFFFF"
-            android:textSize="32sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Encrypted Local Preferences"
-            android:textColor="#8E8E93"
-            android:textSize="16sp" />
-
-    </LinearLayout>
-</RelativeLayout>
+</LinearLayout>

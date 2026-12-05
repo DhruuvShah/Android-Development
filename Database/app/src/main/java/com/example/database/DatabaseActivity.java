@@ -10,15 +10,19 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * DatabaseActivity: Handles inserting new records into SQLite database.
+ * UI - Logic Connection:
+ *   - EditText (edtName, edtEmail): Collect user input values.
+ *   - Button (btnInsert): Executes SQL INSERT query.
+ *   - Button (btnView): Navigates to ViewDataActivity to inspect table data.
+ */
 public class DatabaseActivity extends AppCompatActivity {
 
-    EditText edtName, edtEmail;
-    Button btnInsert, btnView;
-    SQLiteDatabase db;
+    private EditText edtName, edtEmail;
+    private Button btnInsert, btnView;
+    private SQLiteDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,28 +30,17 @@ public class DatabaseActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_database_acitvity);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            float density = getResources().getDisplayMetrics().density;
-            int horizontalPadding = (int) (16 * density);
-            int verticalPadding = (int) (12 * density);
-            v.setPadding(
-                    systemBars.left + horizontalPadding,
-                    systemBars.top + verticalPadding,
-                    systemBars.right + horizontalPadding,
-                    systemBars.bottom + verticalPadding
-            );
-            return insets;
-        });
-
+        // 1. Connect Java variables to layout elements
         edtName = findViewById(R.id.edtName);
         edtEmail = findViewById(R.id.edtEmail);
         btnInsert = findViewById(R.id.btnInsert);
         btnView = findViewById(R.id.btnView);
 
+        // 2. Open or create SQLite Database "mydb" and create "emp" table if absent
         db = openOrCreateDatabase("mydb", MODE_PRIVATE, null);
         db.execSQL("CREATE TABLE IF NOT EXISTS emp(id INTEGER PRIMARY KEY AUTOINCREMENT, name Text, email Text)");
 
+        // 3. Handle Insert Record button click
         btnInsert.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -59,15 +52,18 @@ public class DatabaseActivity extends AppCompatActivity {
                     String name = edtName.getText().toString();
                     String email = edtEmail.getText().toString();
 
+                    // Execute INSERT SQL statement using parameterized query
                     db.execSQL("INSERT INTO emp(name,email) VALUES(?,?)", new String[]{name, email});
                     Toast.makeText(DatabaseActivity.this, "Record Inserted", Toast.LENGTH_SHORT).show();
 
+                    // Clear input fields
                     edtName.setText("");
                     edtEmail.setText("");
                 }
             }
         });
 
+        // 4. Handle View Records button click
         btnView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

@@ -1,81 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Layout: activity_view_data.xml (View Records Screen)
+    Description: Displays records fetched from SQLite 'emp' table.
+    UI Components:
+      - ImageView (id: btnBack): Back navigation button
+      - TextView (id: txtData): Displays all SQLite records as formatted text
+      - Button (id: btnEdit): Navigates to UpdateDeleteActivity
+-->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_light"
     android:orientation="vertical"
-    android:paddingHorizontal="16dp"
-    android:paddingVertical="12dp"
-    tools:context=".ViewDataActivity">
+    android:padding="20dp"
+    android:background="#F8FAFC">
 
-    <!-- Top Action Bar -->
-    <RelativeLayout
+    <!-- Top Navigation Bar -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
 
         <ImageView
             android:id="@+id/btnBack"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:layout_centerVertical="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/back"
-            android:padding="6dp"
-            android:src="@drawable/ic_back" />
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@drawable/ic_back"
+            android:contentDescription="Back"
+            android:layout_marginEnd="16dp" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="@string/database_records"
-            android:textColor="@color/text_primary"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:text="All Database Records"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="#0F172A" />
+    </LinearLayout>
 
-    </RelativeLayout>
-
-    <!-- Content Area in Card -->
-    <com.google.android.material.card.MaterialCardView
+    <!-- Scrollable Container for Data Text -->
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginBottom="12dp"
-        app:cardBackgroundColor="@color/card_bg"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="2dp"
-        app:strokeColor="#E2E8F0"
-        app:strokeWidth="1dp">
+        android:background="#FFFFFF"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp">
 
-        <ScrollView
+        <TextView
+            android:id="@+id/txtData"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="16dp">
+            android:layout_height="wrap_content"
+            android:text="Loading data..."
+            android:textSize="16sp"
+            android:textColor="#334155"
+            android:lineSpacingExtra="4dp" />
+    </ScrollView>
 
-            <TextView
-                android:id="@+id/txtData"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-medium"
-                android:lineSpacingExtra="4dp"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
-                tools:text="ID: 1\nNAME: Rajendra\nEMAIL: rajendra@gmail.com\n-----------------------------------" />
-
-        </ScrollView>
-    </com.google.android.material.card.MaterialCardView>
-
-    <com.google.android.material.button.MaterialButton
+    <!-- Navigation to Edit / Update / Delete -->
+    <Button
         android:id="@+id/btnEdit"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
-        android:text="@string/update_delete_records"
-        android:textColor="@color/white"
+        android:layout_height="50dp"
+        android:text="Update / Delete Records"
         android:textSize="15sp"
-        app:cornerRadius="12dp"
-        app:backgroundTint="@color/primary" />
+        android:textAllCaps="false" />
 
 </LinearLayout>

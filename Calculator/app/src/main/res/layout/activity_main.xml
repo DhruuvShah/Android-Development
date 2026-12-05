@@ -1,189 +1,124 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<!--
+    Layout: activity_main.xml (Calculator)
+    Description: Simplified layout for Calculator app.
+    UI Components:
+      - TextView (tvResult): Displays calculation result or error text
+      - EditText (etNum1, etNum2): Input fields for first and second numbers
+      - Buttons (btnAdd, btnSub, btnMul, btnDiv): Math operation buttons
+      - Button (btnClear): Resets input fields and result text
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background"
-    android:fillViewport="true"
-    tools:context=".MainActivity">
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp"
+    android:background="#F8FAFC">
 
+    <!-- Header Title -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Simple Calculator"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#1E293B"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Result Display Field (tvResult) -->
+    <TextView
+        android:id="@+id/tvResult"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:text="0"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="#0F172A"
+        android:gravity="end|center_vertical"
+        android:padding="12dp"
+        android:background="#E2E8F0"
+        android:layout_marginBottom="20dp" />
+
+    <!-- First Input Field (etNum1) -->
+    <EditText
+        android:id="@+id/etNum1"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Enter first number"
+        android:inputType="numberSigned|numberDecimal"
+        android:padding="12dp"
+        android:background="#FFFFFF"
+        android:textColor="#0F172A"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Second Input Field (etNum2) -->
+    <EditText
+        android:id="@+id/etNum2"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Enter second number"
+        android:inputType="numberSigned|numberDecimal"
+        android:padding="12dp"
+        android:background="#FFFFFF"
+        android:textColor="#0F172A"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Operation Buttons Row: +, -, *, / -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="24dp">
+        android:orientation="horizontal"
+        android:layout_marginBottom="16dp">
 
-        <!-- App Header / Title -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            android:text="@string/app_name"
-            android:textColor="@color/on_surface"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+        <Button
+            android:id="@+id/btnAdd"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="+"
+            android:textSize="24sp"
+            android:layout_marginEnd="4dp" />
 
-        <!-- Card Container for Inputs and Results -->
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="6dp"
-            app:cardBackgroundColor="@color/surface"
-            app:cardUseCompatPadding="true">
+        <Button
+            android:id="@+id/btnSub"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="-"
+            android:textSize="24sp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="24dp">
+        <Button
+            android:id="@+id/btnMul"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="×"
+            android:textSize="24sp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp" />
 
-                <!-- Result Display Area -->
-                <TextView
-                    android:id="@+id/tvResult"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="24dp"
-                    android:background="#F1F3F5"
-                    android:gravity="end|center_vertical"
-                    android:minHeight="80dp"
-                    android:padding="16dp"
-                    android:text="@string/default_zero"
-                    android:textColor="@color/on_surface"
-                    android:textSize="40sp"
-                    android:textStyle="bold" />
-
-                <!-- Input Field 1 -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:hint="@string/hint_num1"
-                    app:boxCornerRadiusBottomEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxBackgroundMode="outline"
-                    app:hintTextColor="@color/primary">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etNum1"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="numberSigned|numberDecimal"
-                        android:textColor="@color/input_text_color"
-                        android:textColorHint="@color/hint_color"
-                        android:textSize="18sp" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Input Field 2 -->
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="24dp"
-                    android:hint="@string/hint_num2"
-                    app:boxCornerRadiusBottomEnd="12dp"
-                    app:boxCornerRadiusBottomStart="12dp"
-                    app:boxCornerRadiusTopEnd="12dp"
-                    app:boxCornerRadiusTopStart="12dp"
-                    app:boxBackgroundMode="outline"
-                    app:hintTextColor="@color/primary">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etNum2"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="numberSigned|numberDecimal"
-                        android:textColor="@color/input_text_color"
-                        android:textColorHint="@color/hint_color"
-                        android:textSize="18sp" />
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <!-- Operation Buttons Grid / Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="16dp"
-                    android:orientation="horizontal"
-                    android:weightSum="4">
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnAdd"
-                        android:layout_width="0dp"
-                        android:layout_height="64dp"
-                        android:layout_marginEnd="6dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_calculator_button"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="@string/btn_add"
-                        android:textColor="@color/white"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnSub"
-                        android:layout_width="0dp"
-                        android:layout_height="64dp"
-                        android:layout_marginStart="3dp"
-                        android:layout_marginEnd="3dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_calculator_button"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="@string/btn_sub"
-                        android:textColor="@color/white"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnMul"
-                        android:layout_width="0dp"
-                        android:layout_height="64dp"
-                        android:layout_marginStart="3dp"
-                        android:layout_marginEnd="3dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_calculator_button"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="@string/btn_mul"
-                        android:textColor="@color/white"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
-
-                    <androidx.appcompat.widget.AppCompatButton
-                        android:id="@+id/btnDiv"
-                        android:layout_width="0dp"
-                        android:layout_height="64dp"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_calculator_button"
-                        android:gravity="center"
-                        android:includeFontPadding="false"
-                        android:text="@string/btn_div"
-                        android:textColor="@color/white"
-                        android:textSize="32sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <!-- Clear Button -->
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btnClear"
-                    android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:background="@drawable/bg_calculator_secondary_button"
-                    android:gravity="center"
-                    android:includeFontPadding="false"
-                    android:text="@string/btn_clear"
-                    android:textColor="#374151"
-                    android:textSize="18sp"
-                    android:textStyle="bold" />
-
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
+        <Button
+            android:id="@+id/btnDiv"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="÷"
+            android:textSize="24sp"
+            android:layout_marginStart="4dp" />
     </LinearLayout>
-</ScrollView>
+
+    <!-- Clear Button (btnClear) -->
+    <Button
+        android:id="@+id/btnClear"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:text="Clear"
+        android:textSize="16sp"
+        android:textAllCaps="false" />
+
+</LinearLayout>

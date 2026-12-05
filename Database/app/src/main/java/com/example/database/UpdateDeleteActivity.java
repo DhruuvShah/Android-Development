@@ -10,15 +10,20 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * UpdateDeleteActivity: Allows searching by ID, updating, or deleting SQLite records.
+ * UI - Logic Connection:
+ *   - EditText (edtID, edtName, edtEmail): Used for record search ID and editing record details.
+ *   - Button (btnSearch): Performs SELECT query for given ID.
+ *   - Button (btnUpdate): Performs UPDATE SQL query.
+ *   - Button (btnDelete): Performs DELETE SQL query.
+ */
 public class UpdateDeleteActivity extends AppCompatActivity {
 
-    EditText edtID, edtName, edtEmail;
-    Button btnSearch, btnUpdate, btnDelete;
-    SQLiteDatabase db;
+    private EditText edtID, edtName, edtEmail;
+    private Button btnSearch, btnUpdate, btnDelete;
+    private SQLiteDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,20 +31,7 @@ public class UpdateDeleteActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_update_delete);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            float density = getResources().getDisplayMetrics().density;
-            int horizontalPadding = (int) (16 * density);
-            int verticalPadding = (int) (12 * density);
-            v.setPadding(
-                    systemBars.left + horizontalPadding,
-                    systemBars.top + verticalPadding,
-                    systemBars.right + horizontalPadding,
-                    systemBars.bottom + verticalPadding
-            );
-            return insets;
-        });
-
+        // 1. Connect Java elements to layout XML views
         edtID = findViewById(R.id.edtID);
         edtEmail = findViewById(R.id.edtEmail);
         edtName = findViewById(R.id.edtName);
@@ -47,9 +39,11 @@ public class UpdateDeleteActivity extends AppCompatActivity {
         btnUpdate = findViewById(R.id.btnUpdate);
         btnDelete = findViewById(R.id.btnDelete);
 
+        // 2. Initialize Database
         db = openOrCreateDatabase("mydb", MODE_PRIVATE, null);
         db.execSQL("CREATE TABLE IF NOT EXISTS emp(id INTEGER PRIMARY KEY AUTOINCREMENT, name Text, email Text)");
 
+        // 3. Search Record by ID
         btnSearch.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -69,6 +63,7 @@ public class UpdateDeleteActivity extends AppCompatActivity {
             }
         });
 
+        // 4. Update Record in Database
         btnUpdate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -79,7 +74,11 @@ public class UpdateDeleteActivity extends AppCompatActivity {
                 } else if (edtEmail.getText().toString().isEmpty()) {
                     Toast.makeText(UpdateDeleteActivity.this, "Enter Email", Toast.LENGTH_SHORT).show();
                 } else {
-                    db.execSQL("UPDATE emp SET name=?, email=? WHERE id=?", new String[]{edtName.getText().toString(), edtEmail.getText().toString(), edtID.getText().toString()});
+                    db.execSQL("UPDATE emp SET name=?, email=? WHERE id=?", new String[]{
+                            edtName.getText().toString(),
+                            edtEmail.getText().toString(),
+                            edtID.getText().toString()
+                    });
 
                     Toast.makeText(UpdateDeleteActivity.this, "Record Updated", Toast.LENGTH_SHORT).show();
 
@@ -90,6 +89,7 @@ public class UpdateDeleteActivity extends AppCompatActivity {
             }
         });
 
+        // 5. Delete Record from Database
         btnDelete.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

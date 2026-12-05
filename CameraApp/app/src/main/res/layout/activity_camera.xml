@@ -1,31 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<!--
+    Layout: activity_camera.xml (Camera Preview Screen)
+    Description: Simplified layout displaying captured photo and capture button.
+    UI Components:
+      - ImageView (id: img): Displays the photo returned by the camera intent
+      - Button (id: btnClick): Triggers system camera intent MediaStore.ACTION_IMAGE_CAPTURE
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    tools:context=".CameraActivity">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="20dp"
+    android:background="#F8FAFC">
 
-    <androidx.appcompat.widget.AppCompatImageView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+    <!-- Captured Image View (img) -->
+    <ImageView
         android:id="@+id/img"
-        android:scaleType="fitXY"
-        android:src="@drawable/imgbg"/>
+        android:layout_width="280dp"
+        android:layout_height="350dp"
+        android:scaleType="fitCenter"
+        android:background="#E2E8F0"
+        android:contentDescription="Captured Image Preview"
+        android:layout_marginBottom="24dp" />
 
+    <!-- Capture Photo Button (btnClick) -->
+    <Button
+        android:id="@+id/btnClick"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Capture Photo"
+        android:textSize="16sp"
+        android:textAllCaps="false" />
 
-    <androidx.appcompat.widget.AppCompatImageButton
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_alignParentBottom="true"
-        android:background="@drawable/camera"
-        android:backgroundTint="@color/white"
-        android:layout_centerHorizontal="true"
-        android:layout_marginBottom="15dp"
-        android:text="@string/click_image"
-        android:id="@+id/btnClick"/>
-
-</RelativeLayout>
+</LinearLayout>

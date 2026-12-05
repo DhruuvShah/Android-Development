@@ -12,10 +12,16 @@ import android.widget.Toast;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
+/**
+ * RegisterActivity: Saves user registration details directly into SharedPreferences.
+ * UI - Logic Connection:
+ *   - EditText (edtFirstname, edtLastname, edtEmail, edtPassword): Collect user inputs.
+ *   - Button (btnSubmit): Writes user fields into SharedPreferences using editor.putString() and navigates to LoginActivity.
+ */
 public class RegisterActivity extends AppCompatActivity {
 
-    EditText edtfname, edtlname, edtemail, edtpassword;
-    Button btnSubmit;
+    private EditText edtfname, edtlname, edtemail, edtpassword;
+    private Button btnSubmit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,37 +31,45 @@ public class RegisterActivity extends AppCompatActivity {
         getWindow().setNavigationBarColor(Color.TRANSPARENT);
         setContentView(R.layout.activity_register);
 
+        // 1. Link Java fields to layout EditText elements
         edtfname = findViewById(R.id.edtFirstname);
         edtlname = findViewById(R.id.edtLastname);
         edtemail = findViewById(R.id.edtEmail);
         edtpassword = findViewById(R.id.edtPassword);
         btnSubmit = findViewById(R.id.btnSubmit);
 
+        // 2. Open SharedPreferences editor for "IMCAD"
         SharedPreferences sharedPreferences = getSharedPreferences("IMCAD", MODE_PRIVATE);
         SharedPreferences.Editor editor = sharedPreferences.edit();
 
+        // 3. Register button click listener
         btnSubmit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                String fName = edtfname.getText().toString().trim();
+                String lName = edtlname.getText().toString().trim();
+                String email = edtemail.getText().toString().trim();
+                String pass = edtpassword.getText().toString().trim();
 
-                if(edtfname.getText().toString().isEmpty()){
+                if (fName.isEmpty()) {
                     Toast.makeText(RegisterActivity.this, "Please enter your first name", Toast.LENGTH_LONG).show();
-                } else if(edtlname.getText().toString().isEmpty()){
+                } else if (lName.isEmpty()) {
                     Toast.makeText(RegisterActivity.this, "Please enter your last name", Toast.LENGTH_LONG).show();
-                } else if (edtemail.getText().toString().isEmpty()) {
+                } else if (email.isEmpty()) {
                     Toast.makeText(RegisterActivity.this, "Please enter your email", Toast.LENGTH_LONG).show();
-                } else if (edtpassword.getText().toString().isEmpty()) {
+                } else if (pass.isEmpty()) {
                     Toast.makeText(RegisterActivity.this, "Please enter your password", Toast.LENGTH_LONG).show();
                 } else {
-                    editor.putString("FNAME", edtfname.getText().toString());
-                    editor.putString("LNAME", edtlname.getText().toString());
-                    editor.putString("EMAIL", edtemail.getText().toString());
-                    editor.putString("PASSWORD", edtpassword.getText().toString());
-
+                    // Save user credentials into SharedPreferences key-value pairs
+                    editor.putString("FNAME", fName);
+                    editor.putString("LNAME", lName);
+                    editor.putString("EMAIL", email);
+                    editor.putString("PASSWORD", pass);
                     editor.apply();
-                    editor.commit();
 
                     Toast.makeText(RegisterActivity.this, "Registration Successful!", Toast.LENGTH_LONG).show();
+
+                    // Open LoginActivity
                     startActivity(new Intent(RegisterActivity.this, LoginActivity.class));
                     finish();
                 }

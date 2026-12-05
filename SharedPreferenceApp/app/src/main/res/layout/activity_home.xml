@@ -1,65 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!--
+    Layout: activity_home.xml (SharedPreferenceApp - Home Screen)
+    Description: Home screen showing logged-in user name fetched from SharedPreferences.
+    UI Components:
+      - TextView (id: txtTitle): Displays user's full name read from SharedPreferences
+      - Button (id: btnLogout): Clears SharedPreferences session and redirects to LoginActivity
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#000000"
-    android:padding="24dp">
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#F8FAFC">
 
-    <LinearLayout
-        android:layout_width="match_parent"
+    <TextView
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_centerInParent="true"
-        android:background="@drawable/bg_card"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="32dp">
+        android:text="Welcome Back!"
+        android:textSize="14sp"
+        android:textColor="#64748B" />
 
-        <FrameLayout
-            android:layout_width="88dp"
-            android:layout_height="88dp"
-            android:layout_marginBottom="20dp"
-            android:background="@drawable/bg_input">
+    <!-- User Full Name (txtTitle) -->
+    <TextView
+        android:id="@+id/txtTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="User Name"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#0F172A"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="32dp" />
 
-            <ImageView
-                android:layout_width="44dp"
-                android:layout_height="44dp"
-                android:layout_gravity="center"
-                android:src="@drawable/ic_app_logo" />
-        </FrameLayout>
+    <!-- Logout Button -->
+    <Button
+        android:id="@+id/btnLogout"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:text="Logout &amp; Clear Session"
+        android:textSize="16sp"
+        android:textAllCaps="false" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Welcome Back"
-            android:textColor="#8E8E93"
-            android:textSize="14sp" />
-
-        <TextView
-            android:id="@+id/txtTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="40dp"
-            android:letterSpacing="-0.02"
-            android:text="User Name"
-            android:textColor="#FFFFFF"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogout"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:text="Secure Logout"
-            android:textColor="#FF453A"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="#1C1C1E"
-            app:cornerRadius="16dp"
-            app:elevation="0dp"
-            app:strokeColor="#2C2C2E"
-            app:strokeWidth="1dp" />
-
-    </LinearLayout>
-</RelativeLayout>
+</LinearLayout>

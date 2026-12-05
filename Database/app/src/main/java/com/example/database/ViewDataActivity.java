@@ -11,16 +11,20 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * ViewDataActivity: Reads and displays all records from SQLite 'emp' table.
+ * UI - Logic Connection:
+ *   - TextView (txtData): Displays concatenated string of all database records fetched via Cursor.
+ *   - ImageView (btnBack): Closes current activity to go back.
+ *   - Button (btnEdit): Opens UpdateDeleteActivity.
+ */
 public class ViewDataActivity extends AppCompatActivity {
 
-    TextView txtData;
-    ImageView btnBack;
-    Button btnEdit;
-    SQLiteDatabase db;
+    private TextView txtData;
+    private ImageView btnBack;
+    private Button btnEdit;
+    private SQLiteDatabase db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,43 +32,15 @@ public class ViewDataActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_view_data);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            float density = getResources().getDisplayMetrics().density;
-            int horizontalPadding = (int) (16 * density);
-            int verticalPadding = (int) (12 * density);
-            v.setPadding(
-                    systemBars.left + horizontalPadding,
-                    systemBars.top + verticalPadding,
-                    systemBars.right + horizontalPadding,
-                    systemBars.bottom + verticalPadding
-            );
-            return insets;
-        });
-
+        // 1. Connect Java objects to layout views
         txtData = findViewById(R.id.txtData);
         btnBack = findViewById(R.id.btnBack);
         btnEdit = findViewById(R.id.btnEdit);
 
-        db = openOrCreateDatabase("mydb", MODE_PRIVATE, null);
-        db.execSQL("CREATE TABLE IF NOT EXISTS emp(id INTEGER PRIMARY KEY AUTOINCREMENT, name Text, email Text)");
+        // 2. Fetch and display database records
+        loadDatabaseData();
 
-        Cursor cursor = db.rawQuery("SELECT * FROM emp", null);
-        String data = "";
-
-        while (cursor.moveToNext()) {
-            data += "ID: " + cursor.getInt(0) + "\n";
-            data += "NAME: " + cursor.getString(1) + "\n";
-            data += "EMAIL: " + cursor.getString(2) + "\n\n";
-        }
-        cursor.close();
-
-        if (data.isEmpty()) {
-            data = "No records found.";
-        }
-
-        txtData.setText(data);
-
+        // 3. Back navigation listener
         btnBack.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -72,6 +48,7 @@ public class ViewDataActivity extends AppCompatActivity {
             }
         });
 
+        // 4. Open Update/Delete Activity
         btnEdit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -80,27 +57,34 @@ public class ViewDataActivity extends AppCompatActivity {
         });
     }
 
-    @Override
-    protected void onRestart() {
-        super.onRestart();
-
+    /**
+     * Executes SELECT * SQL query and formats cursor results into txtData TextView.
+     */
+    private void loadDatabaseData() {
         db = openOrCreateDatabase("mydb", MODE_PRIVATE, null);
         db.execSQL("CREATE TABLE IF NOT EXISTS emp(id INTEGER PRIMARY KEY AUTOINCREMENT, name Text, email Text)");
 
         Cursor cursor = db.rawQuery("SELECT * FROM emp", null);
-        String data = "";
+        StringBuilder data = new StringBuilder();
 
         while (cursor.moveToNext()) {
-            data += "ID: " + cursor.getInt(0) + "\n";
-            data += "NAME: " + cursor.getString(1) + "\n";
-            data += "EMAIL: " + cursor.getString(2) + "\n\n";
+            data.append("ID: ").append(cursor.getInt(0)).append("\n");
+            data.append("NAME: ").append(cursor.getString(1)).append("\n");
+            data.append("EMAIL: ").append(cursor.getString(2)).append("\n\n");
         }
         cursor.close();
 
-        if (data.isEmpty()) {
-            data = "No records found.";
+        if (data.length() == 0) {
+            txtData.setText("No records found.");
+        } else {
+            txtData.setText(data.toString());
         }
+    }
 
-        txtData.setText(data);
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        // Refresh display data when user returns from update/delete activity
+        loadDatabaseData();
     }
 }

@@ -10,13 +10,16 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+/**
+ * ListViewActivity: Demonstrates how to populate a ListView using ArrayAdapter and handle item click events.
+ * UI - Logic Connection:
+ *   - ListView (lvCountry): Binds to string array via ArrayAdapter(this, android.R.layout.simple_list_item_1, country).
+ *   - setOnItemClickListener: Displays Toast message showing selected item name.
+ */
 public class ListViewActivity extends AppCompatActivity {
 
-    ListView Objlistview;
+    private ListView Objlistview;
 
     @SuppressLint("MissingInflatedId")
     @Override
@@ -25,36 +28,36 @@ public class ListViewActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_list_view);
 
+        // 1. Connect Java ListView reference to layout ID (lvCountry)
         Objlistview = findViewById(R.id.lvCountry);
 
-        String[] country = {"India","USA","Russia","China","India","USA","Russia","China",
-        "India","USA","Russia","China","India","USA","Russia","China",
-        "India","USA","Russia","China","India","USA","Russia","China"};
+        // 2. Data source: String array of country names
+        String[] country = {
+                "India", "USA", "Russia", "China",
+                "Japan", "Germany", "France", "Canada",
+                "Australia", "Brazil", "UK", "Italy"
+        };
 
-        ArrayAdapter arrayadapter = new ArrayAdapter(this,android.R.layout.simple_list_item_1,country);
+        // 3. Create ArrayAdapter to bind String array data to default Android simple list item layout
+        ArrayAdapter<String> arrayadapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_list_item_1,
+                country
+        );
 
+        // 4. Set the adapter on the ListView
         Objlistview.setAdapter(arrayadapter);
 
+        // 5. Item Click Listener: Triggers when user clicks any country in the list
         Objlistview.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
-            public void onItemClick(AdapterView<?> adapterView, View view, int position, long l) {
-
+            public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
+                // Get name of clicked country using array position index
                 String name = country[position];
 
-                Toast.makeText(ListViewActivity.this,name,Toast.LENGTH_LONG).show();
-
+                // Display Toast notification with selected country name
+                Toast.makeText(ListViewActivity.this, "Selected: " + name, Toast.LENGTH_SHORT).show();
             }
         });
     }
 }
-
-
-
-
-
-
-
-
-
-
-

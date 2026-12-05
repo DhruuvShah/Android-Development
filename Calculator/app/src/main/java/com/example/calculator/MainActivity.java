@@ -2,25 +2,29 @@ package com.example.calculator;
 
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.AppCompatButton;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-
-import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.Locale;
 
+/**
+ * MainActivity: Simple Calculator Activity.
+ * UI - Logic Connection:
+ *   - EditText (etNum1, etNum2): Reads user number inputs.
+ *   - TextView (tvResult): Displays final calculated result or error.
+ *   - Buttons (btnAdd, btnSub, btnMul, btnDiv, btnClear): Perform corresponding math operations on click.
+ */
 public class MainActivity extends AppCompatActivity {
 
-    private TextInputEditText etNum1, etNum2;
+    // UI View References
+    private EditText etNum1, etNum2;
     private TextView tvResult;
-    private AppCompatButton btnAdd, btnSub, btnMul, btnDiv, btnClear;
+    private Button btnAdd, btnSub, btnMul, btnDiv, btnClear;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,16 +32,16 @@ public class MainActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
+        // 1. Initialize views by linking Java objects to XML element IDs
         initViews();
+
+        // 2. Setup click listeners for operation and clear buttons
         setupListeners();
     }
 
+    /**
+     * Finds and assigns layout views to Java member variables.
+     */
     private void initViews() {
         etNum1 = findViewById(R.id.etNum1);
         etNum2 = findViewById(R.id.etNum2);
@@ -49,36 +53,43 @@ public class MainActivity extends AppCompatActivity {
         btnClear = findViewById(R.id.btnClear);
     }
 
+    /**
+     * Binds onClick events to trigger calculation logic or reset fields.
+     */
     private void setupListeners() {
-        // Tapping any operation button immediately computes and reflects the result
+        // Math Operation buttons trigger calculate(operator)
         btnAdd.setOnClickListener(v -> calculate("+"));
         btnSub.setOnClickListener(v -> calculate("-"));
         btnMul.setOnClickListener(v -> calculate("×"));
         btnDiv.setOnClickListener(v -> calculate("÷"));
 
-        // Clear button resets inputs and result
+        // Clear button resets inputs and result text to default
         btnClear.setOnClickListener(v -> {
             etNum1.setText("");
             etNum2.setText("");
-            tvResult.setText(R.string.default_zero);
+            tvResult.setText("0");
             etNum1.requestFocus();
         });
     }
 
+    /**
+     * Reads input strings, validates empty fields & division by zero, performs math, and updates tvResult.
+     */
     private void calculate(String operator) {
         String sNum1 = etNum1.getText() != null ? etNum1.getText().toString().trim() : "";
         String sNum2 = etNum2.getText() != null ? etNum2.getText().toString().trim() : "";
 
-        // Proper validation checks using if/else
+        // 1. Validation check for empty first input
         if (TextUtils.isEmpty(sNum1)) {
-            etNum1.setError(getString(R.string.error_empty));
-            Toast.makeText(this, R.string.error_empty, Toast.LENGTH_SHORT).show();
+            etNum1.setError("Please enter a number");
+            Toast.makeText(this, "First number is required", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        // 2. Validation check for empty second input
         if (TextUtils.isEmpty(sNum2)) {
-            etNum2.setError(getString(R.string.error_empty));
-            Toast.makeText(this, R.string.error_empty, Toast.LENGTH_SHORT).show();
+            etNum2.setError("Please enter a number");
+            Toast.makeText(this, "Second number is required", Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -87,13 +98,13 @@ public class MainActivity extends AppCompatActivity {
             num1 = Double.parseDouble(sNum1);
             num2 = Double.parseDouble(sNum2);
         } catch (NumberFormatException e) {
-            Toast.makeText(this, R.string.error_invalid_number, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Invalid number format", Toast.LENGTH_SHORT).show();
             return;
         }
 
         double result;
 
-        // Proper if/else calculation logic for each operator
+        // 3. Calculation logic based on selected operator
         if (operator.equals("+")) {
             result = num1 + num2;
         } else if (operator.equals("-")) {
@@ -102,8 +113,8 @@ public class MainActivity extends AppCompatActivity {
             result = num1 * num2;
         } else if (operator.equals("/") || operator.equals("÷")) {
             if (num2 == 0.0) {
-                Toast.makeText(this, R.string.error_division_by_zero, Toast.LENGTH_SHORT).show();
-                tvResult.setText(R.string.error_text);
+                Toast.makeText(this, "Cannot divide by zero", Toast.LENGTH_SHORT).show();
+                tvResult.setText("Error");
                 return;
             } else {
                 result = num1 / num2;
@@ -112,7 +123,7 @@ public class MainActivity extends AppCompatActivity {
             result = num1 + num2;
         }
 
-        // Format result: remove decimal if whole number
+        // 4. Update the UI Result TextView (tvResult)
         if (result == (long) result) {
             tvResult.setText(String.format(Locale.getDefault(), "%d", (long) result));
         } else {

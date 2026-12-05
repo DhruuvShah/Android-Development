@@ -1,17 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<!--
+    Layout: activity_list_view.xml (ListView App)
+    Description: Simplified layout containing title header and ListView.
+    UI Components:
+      - TextView: Screen header title
+      - ListView (id: lvCountry): Displays scrollable list of countries using ArrayAdapter
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ListViewActivity"
-    android:fitsSystemWindows="true">
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F8FAFC">
 
+    <!-- Screen Title -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Country ListView Demo"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#0F172A"
+        android:gravity="center"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="16dp" />
+
+    <!-- ListView (lvCountry) -->
     <ListView
+        android:id="@+id/lvCountry"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/lvCountry"/>
+        android:divider="#E2E8F0"
+        android:dividerHeight="1dp" />
 
-</RelativeLayout>
+</LinearLayout>
