@@ -9,6 +9,7 @@
       - Button (btnClear): Resets input fields and result text
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -33,7 +34,7 @@
         android:id="@+id/tvResult"
         android:layout_width="match_parent"
         android:layout_height="64dp"
-        android:text="0"
+        android:text="@string/_0"
         android:textSize="32sp"
         android:textStyle="bold"
         android:textColor="#0F172A"
@@ -47,7 +48,8 @@
         android:id="@+id/etNum1"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:hint="Enter first number"
+        android:autofillHints=""
+        android:hint="@string/enter_first_number"
         android:inputType="numberSigned|numberDecimal"
         android:padding="12dp"
         android:background="#FFFFFF"
@@ -59,7 +61,7 @@
         android:id="@+id/etNum2"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:hint="Enter second number"
+        android:hint="@string/enter_second_number"
         android:inputType="numberSigned|numberDecimal"
         android:padding="12dp"
         android:background="#FFFFFF"
@@ -68,6 +70,7 @@
 
     <!-- Operation Buttons Row: +, -, *, / -->
     <LinearLayout
+        style="?android:attr/buttonBarStyle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
@@ -75,41 +78,49 @@
 
         <Button
             android:id="@+id/btnAdd"
+            style="?android:attr/buttonBarButtonStyle"
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_weight="1"
             android:text="+"
             android:textSize="24sp"
-            android:layout_marginEnd="4dp" />
+            android:layout_marginEnd="4dp"
+            tools:ignore="HardcodedText" />
 
         <Button
             android:id="@+id/btnSub"
+            style="?android:attr/buttonBarButtonStyle"
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_weight="1"
             android:text="-"
             android:textSize="24sp"
             android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp" />
+            android:layout_marginEnd="4dp"
+            tools:ignore="HardcodedText" />
 
         <Button
             android:id="@+id/btnMul"
+            style="?android:attr/buttonBarButtonStyle"
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_weight="1"
             android:text="×"
             android:textSize="24sp"
             android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp" />
+            android:layout_marginEnd="4dp"
+            tools:ignore="HardcodedText" />
 
         <Button
             android:id="@+id/btnDiv"
+            style="?android:attr/buttonBarButtonStyle"
             android:layout_width="0dp"
             android:layout_height="56dp"
             android:layout_weight="1"
             android:text="÷"
             android:textSize="24sp"
-            android:layout_marginStart="4dp" />
+            android:layout_marginStart="4dp"
+            tools:ignore="HardcodedText" />
     </LinearLayout>
 
     <!-- Clear Button (btnClear) -->
@@ -117,7 +128,7 @@
         android:id="@+id/btnClear"
         android:layout_width="match_parent"
         android:layout_height="50dp"
-        android:text="Clear"
+        android:text="@string/clear"
         android:textSize="16sp"
         android:textAllCaps="false" />
 

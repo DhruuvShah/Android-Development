@@ -13,4 +13,8 @@
     <string name="error_empty">Please enter numbers in both fields</string>
     <string name="error_division_by_zero">Cannot divide by zero</string>
     <string name="error_invalid_number">Please enter valid numbers</string>
+    <string name="_0">0</string>
+    <string name="enter_first_number">Enter first number</string>
+    <string name="enter_second_number">Enter second number</string>
+    <string name="clear">Clear</string>
 </resources>

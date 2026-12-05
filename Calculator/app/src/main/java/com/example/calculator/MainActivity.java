@@ -1,5 +1,6 @@
 package com.example.calculator;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
@@ -75,6 +76,7 @@ public class MainActivity extends AppCompatActivity {
     /**
      * Reads input strings, validates empty fields & division by zero, performs math, and updates tvResult.
      */
+    @SuppressLint("SetTextI18n")
     private void calculate(String operator) {
         String sNum1 = etNum1.getText() != null ? etNum1.getText().toString().trim() : "";
         String sNum2 = etNum2.getText() != null ? etNum2.getText().toString().trim() : "";
